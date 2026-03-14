@@ -17,5 +17,8 @@
     "eslint": "9.39.1",
     "firebase-tools": "^15.0.0",
     "typescript": "5.9.3"
+  },
+  "overrides": {
+    "node-domexception": "npm:domexception@^4.0.0"
   }
 }

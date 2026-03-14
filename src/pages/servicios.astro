@@ -116,7 +116,15 @@ const faqs = [
       </div>
     </section>
 
-    <section class="faq-section stagger-3 fade-in-up">
+    <section class="bot-cta stagger-3 fade-in-up glass-panel">
+      <h2>¿No encuentras tu modelo o tienes dudas?</h2>
+      <p>Pregúntale a nuestro asistente inteligente. Conoce precios exactos, disponibilidad y consejos rápidos.</p>
+      <button class="btn btn-primary" onclick="document.querySelector('.chat-toggle').click()">
+        Hablar con iDoctor Bot
+      </button>
+    </section>
+
+    <section class="faq-section stagger-4 fade-in-up">
       <div class="section-title">
         <h2>Preguntas Frecuentes</h2>
         <p>Resolvemos tus dudas más comunes antes de visitarnos.</p>
@@ -138,6 +146,54 @@ const faqs = [
 </Layout>
 
 <style>
+  .bot-cta {
+    text-align: center;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    margin-top: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .bot-cta h2 {
+    font-size: 1.8rem;
+    margin: 0;
+  }
+
+  .bot-cta p {
+    color: var(--text-muted);
+    max-width: 500px;
+    margin: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 1.5rem;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-snappy);
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: var(--bg-base);
+    box-shadow: 0 4px 14px 0 color-mix(in oklch, var(--primary) 40%, transparent);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px 0 color-mix(in oklch, var(--primary) 60%, transparent);
+  }
+
   .services-page {
     padding: var(--space-4) 0;
     max-width: 1000px;

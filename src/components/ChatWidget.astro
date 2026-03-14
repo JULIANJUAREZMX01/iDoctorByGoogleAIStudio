@@ -27,13 +27,23 @@ const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY || '';
           <a href="https://t.me/idoctorcancun" target="_blank" aria-label="Telegram" class="social-btn tg">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
           </a>
+          <button class="social-btn close-btn-mobile" aria-label="Cerrar Chat" style="display: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
         </div>
+      </div>
+
+      <div class="chat-suggestions" id="chat-suggestions">
+        <button class="suggestion-chip" data-query="¿Cuánto cuesta cambiar la pantalla de mi celular?">📱 Cotizar pantalla</button>
+        <button class="suggestion-chip" data-query="¿Qué hago si mi celular se mojó?">💧 Celular mojado</button>
+        <button class="suggestion-chip" data-query="¿Dónde están ubicados y cuáles son sus horarios?">📍 Ubicación</button>
+        <button class="suggestion-chip" data-query="¿Quién desarrolló esta plataforma y el bot?">👨‍💻 Creador del Bot</button>
       </div>
 
       <div class="chat-messages" id="chat-messages">
         <div class="message bot">
           <div class="msg-bubble">
-            ¡Hola! 👋 Bienvenido a iDoctor Cancún. Somos especialistas en reparación de celulares, iPads y laptops con más de 10 años de experiencia. ¿En qué te podemos ayudar?
+            ¡Qué onda! 👋 Bienvenido a iDoctor Cancún. Somos especialistas en reparación de celulares, iPads y laptops. ¿En qué te podemos ayudar hoy, compita?
           </div>
         </div>
       </div>
@@ -64,6 +74,9 @@ const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY || '';
       const form = this.querySelector('#chat-form');
       const input = this.querySelector('#chat-input') as HTMLInputElement;
       const messagesContainer = this.querySelector('#chat-messages');
+      const suggestionsContainer = this.querySelector('#chat-suggestions');
+      const suggestionChips = this.querySelectorAll('.suggestion-chip');
+      const closeBtnMobile = this.querySelector('.close-btn-mobile');
       const apiKey = this.dataset.key;
 
       let ai: GoogleGenAI | null = null;
@@ -71,16 +84,41 @@ const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY || '';
         ai = new GoogleGenAI({ apiKey });
       }
 
-      toggleBtn?.addEventListener('click', () => {
+      const toggleChat = () => {
         this.isOpen = !this.isOpen;
         if (this.isOpen) {
           chatWindow?.classList.add('open');
-          toggleBtn.classList.add('open');
+          toggleBtn?.classList.add('open');
           input?.focus();
         } else {
           chatWindow?.classList.remove('open');
-          toggleBtn.classList.remove('open');
+          toggleBtn?.classList.remove('open');
         }
+      };
+
+      toggleBtn?.addEventListener('click', toggleChat);
+      closeBtnMobile?.addEventListener('click', toggleChat);
+
+      window.addEventListener('open-chat-with-msg', (e: any) => {
+        if (!this.isOpen) toggleChat();
+        if (input && e.detail && e.detail.message) {
+          input.value = e.detail.message;
+          // Opcional: enviar automáticamente
+          // form?.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        }
+      });
+
+      suggestionChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const query = chip.getAttribute('data-query');
+          if (query && input) {
+            input.value = query;
+            form?.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+            if (suggestionsContainer) {
+              (suggestionsContainer as HTMLElement).style.display = 'none';
+            }
+          }
+        });
       });
 
       const appendMessage = (text: string, sender: 'user' | 'bot') => {
@@ -126,7 +164,7 @@ const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY || '';
       };
 
       const systemInstruction = `Eres el asistente virtual de 'iDoctor Cancún', un taller de reparación de celulares, tablets y laptops en Cancún (SM 91 Tumben Cuxtal).
-Tono: Amable, coloquial mexicano, honesto y profesional.
+Tono: Muy amable, coloquial mexicano (usa expresiones como "¡Qué onda!", "compita", "claro que sí", "con gusto"), honesto y profesional.
 Reglas:
 - Ofrece siempre el diagnóstico GRATIS y sin compromiso.
 - Si preguntan por precios, di que varían por modelo pero que el diagnóstico es gratis.
@@ -134,7 +172,7 @@ Reglas:
 - Horario: Abrimos a las 11:00 AM.
 - Dirección: C. 71, Supermanzana 91, Manzana 88, Lote 17, colonia Tumben Cuxtal, CP 77516, Cancún. Tel: 998 213 4708.
 - Garantía: Todas las reparaciones tienen garantía por escrito.
-- Diferenciador: Honestidad y confianza. Termina tus interacciones con "iDoctor... ¡recupera tu vida!" o agradeciendo la confianza.`;
+- Diferenciador: Honestidad y confianza. Siempre muestra gratitud usando la frase "Muchas gracias por la confianza!!". Termina tus interacciones de despedida con el eslogan oficial: "iDoctor... ¡recupera tu vida!".`;
 
       form?.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -343,6 +381,34 @@ Reglas:
     flex-direction: column;
     gap: var(--space-3);
     scroll-behavior: smooth;
+  }
+
+  .chat-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--border-color);
+    background: color-mix(in oklch, var(--bg-surface) 20%, transparent);
+  }
+
+  .suggestion-chip {
+    background: color-mix(in oklch, var(--bg-elevated) 80%, transparent);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all var(--transition-snappy);
+    white-space: nowrap;
+  }
+
+  .suggestion-chip:hover {
+    background: color-mix(in oklch, var(--primary) 20%, transparent);
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
   }
 
   .message {

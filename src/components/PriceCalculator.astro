@@ -1,0 +1,342 @@
+---
+---
+
+<price-calculator class="glass-panel fade-in-up">
+  <div class="calc-header">
+    <h3>Calculadora de Reparaciones</h3>
+    <p>Cotiza al instante y agenda con nuestro asistente.</p>
+  </div>
+
+  <div class="calc-grid">
+    <div class="input-group">
+      <label for="brand-select">Marca</label>
+      <select id="brand-select" class="calc-select">
+        <option value="" disabled selected>Selecciona una marca...</option>
+        <option value="apple">Apple (iPhone)</option>
+        <option value="samsung">Samsung</option>
+        <option value="motorola">Motorola</option>
+        <option value="xiaomi">Xiaomi / Redmi</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label for="model-select">Modelo</label>
+      <select id="model-select" class="calc-select" disabled>
+        <option value="" disabled selected>Primero selecciona marca...</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label for="service-select">Servicio</label>
+      <select id="service-select" class="calc-select" disabled>
+        <option value="" disabled selected>Primero selecciona modelo...</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="calc-result" id="calc-result">
+    <div class="price-display">
+      <span class="label">Costo Estimado:</span>
+      <span class="value" id="price-value">---</span>
+    </div>
+    <button class="btn btn-primary" id="book-btn" disabled>
+      Agendar con iDoctor Bot
+    </button>
+  </div>
+</price-calculator>
+
+<script>
+  // Datos de precios integrados (Muestra representativa basada en el benchmark)
+  const pricingData = {
+    apple: {
+      "iphone-11": {
+        name: "iPhone 11",
+        services: {
+          "pantalla-gen": { name: "Pantalla Genérica", price: "$800 MXN" },
+          "pantalla-orig": { name: "Pantalla Original", price: "$1,200 MXN" },
+          "bateria": { name: "Cambio de Batería", price: "$600 MXN" },
+          "centro-carga": { name: "Centro de Carga", price: "$700 MXN" }
+        }
+      },
+      "iphone-12": {
+        name: "iPhone 12 / 12 Pro",
+        services: {
+          "pantalla-gen": { name: "Pantalla Genérica", price: "$1,100 MXN" },
+          "pantalla-orig": { name: "Pantalla OLED", price: "$1,800 MXN" },
+          "bateria": { name: "Cambio de Batería", price: "$800 MXN" }
+        }
+      },
+      "iphone-13": {
+        name: "iPhone 13",
+        services: {
+          "pantalla-gen": { name: "Pantalla Genérica", price: "$1,300 MXN" },
+          "pantalla-orig": { name: "Pantalla OLED", price: "$2,500 MXN" },
+          "bateria": { name: "Cambio de Batería", price: "$900 MXN" }
+        }
+      }
+    },
+    samsung: {
+      "galaxy-a54": {
+        name: "Galaxy A54",
+        services: {
+          "pantalla-gen": { name: "Pantalla Genérica", price: "$900 MXN" },
+          "pantalla-orig": { name: "Pantalla Original", price: "$1,600 MXN" },
+          "bateria": { name: "Cambio de Batería", price: "$650 MXN" }
+        }
+      },
+      "galaxy-s22": {
+        name: "Galaxy S22",
+        services: {
+          "pantalla-orig": { name: "Pantalla Original", price: "$3,200 MXN" },
+          "bateria": { name: "Cambio de Batería", price: "$850 MXN" }
+        }
+      }
+    },
+    motorola: {
+      "moto-g60": {
+        name: "Moto G60",
+        services: {
+          "pantalla-gen": { name: "Pantalla Genérica", price: "$850 MXN" },
+          "pantalla-orig": { name: "Pantalla Original", price: "$1,300 MXN" },
+          "bateria": { name: "Cambio de Batería", price: "$550 MXN" }
+        }
+      }
+    },
+    xiaomi: {
+      "poco-x3": {
+        name: "Poco X3 / Pro",
+        services: {
+          "pantalla-gen": { name: "Pantalla Genérica", price: "$800 MXN" },
+          "pantalla-orig": { name: "Pantalla Original", price: "$1,200 MXN" },
+          "bateria": { name: "Cambio de Batería", price: "$600 MXN" }
+        }
+      }
+    }
+  };
+
+  class PriceCalculator extends HTMLElement {
+    constructor() {
+      super();
+      this.brandSelect = this.querySelector('#brand-select');
+      this.modelSelect = this.querySelector('#model-select');
+      this.serviceSelect = this.querySelector('#service-select');
+      this.priceValue = this.querySelector('#price-value');
+      this.bookBtn = this.querySelector('#book-btn');
+
+      this.init();
+    }
+
+    init() {
+      this.brandSelect.addEventListener('change', (e) => this.onBrandChange(e.target.value));
+      this.modelSelect.addEventListener('change', (e) => this.onModelChange(e.target.value));
+      this.serviceSelect.addEventListener('change', (e) => this.onServiceChange(e.target.value));
+      
+      this.bookBtn.addEventListener('click', () => this.bookRepair());
+    }
+
+    onBrandChange(brand) {
+      this.modelSelect.innerHTML = '<option value="" disabled selected>Selecciona un modelo...</option>';
+      this.serviceSelect.innerHTML = '<option value="" disabled selected>Primero selecciona modelo...</option>';
+      this.serviceSelect.disabled = true;
+      this.priceValue.textContent = '---';
+      this.bookBtn.disabled = true;
+
+      if (pricingData[brand]) {
+        Object.entries(pricingData[brand]).forEach(([key, data]) => {
+          const option = document.createElement('option');
+          option.value = key;
+          option.textContent = data.name;
+          this.modelSelect.appendChild(option);
+        });
+        this.modelSelect.disabled = false;
+      }
+    }
+
+    onModelChange(modelKey) {
+      const brand = this.brandSelect.value;
+      this.serviceSelect.innerHTML = '<option value="" disabled selected>Selecciona un servicio...</option>';
+      this.priceValue.textContent = '---';
+      this.bookBtn.disabled = true;
+
+      if (pricingData[brand] && pricingData[brand][modelKey]) {
+        const services = pricingData[brand][modelKey].services;
+        Object.entries(services).forEach(([key, data]) => {
+          const option = document.createElement('option');
+          option.value = key;
+          option.textContent = data.name;
+          this.serviceSelect.appendChild(option);
+        });
+        this.serviceSelect.disabled = false;
+      }
+    }
+
+    onServiceChange(serviceKey) {
+      const brand = this.brandSelect.value;
+      const modelKey = this.modelSelect.value;
+      
+      if (brand && modelKey && serviceKey) {
+        const serviceData = pricingData[brand][modelKey].services[serviceKey];
+        this.priceValue.textContent = serviceData.price;
+        this.bookBtn.disabled = false;
+      }
+    }
+
+    bookRepair() {
+      const brand = this.brandSelect.value;
+      const modelKey = this.modelSelect.value;
+      const serviceKey = this.serviceSelect.value;
+      
+      const modelName = pricingData[brand][modelKey].name;
+      const serviceData = pricingData[brand][modelKey].services[serviceKey];
+      
+      const message = `¡Qué onda! Usé la calculadora y quiero agendar una reparación:\n📱 Equipo: ${modelName}\n🔧 Servicio: ${serviceData.name}\n💰 Precio estimado: ${serviceData.price}\n\n¿Qué disponibilidad tienen?`;
+      
+      // Dispatch custom event to be caught by ChatWidget
+      window.dispatchEvent(new CustomEvent('open-chat-with-msg', { 
+        detail: { message } 
+      }));
+    }
+  }
+
+  customElements.define('price-calculator', PriceCalculator);
+</script>
+
+<style>
+  price-calculator {
+    display: block;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    max-width: 800px;
+    margin: var(--space-8) auto;
+    border: 1px solid var(--border-color);
+  }
+
+  .calc-header {
+    text-align: center;
+    margin-bottom: var(--space-6);
+  }
+
+  .calc-header h3 {
+    font-size: 1.8rem;
+    margin-bottom: var(--space-2);
+    color: var(--text-main);
+  }
+
+  .calc-header p {
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .input-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .calc-select {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-size: 1rem;
+    outline: none;
+    transition: all var(--transition-snappy);
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+  }
+
+  .calc-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px color-mix(in oklch, var(--primary) 20%, transparent);
+  }
+
+  .calc-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .calc-result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-color);
+  }
+
+  .price-display {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .price-display .label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .price-display .value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+    margin-top: 4px;
+  }
+
+  .btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-snappy);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: var(--bg-base);
+    box-shadow: 0 4px 14px 0 color-mix(in oklch, var(--primary) 40%, transparent);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px 0 color-mix(in oklch, var(--primary) 60%, transparent);
+  }
+
+  .btn-primary:disabled {
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 600px) {
+    .calc-result {
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+    }
+  }
+</style>
