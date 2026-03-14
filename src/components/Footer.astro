@@ -1,0 +1,80 @@
+---
+---
+<footer class="site-footer">
+  <div class="footer-content">
+    <p>&copy; {new Date().getFullYear()} iDoctor Cancún. Todos los derechos reservados.</p>
+    <div class="dev-credits">
+      <span>Desarrollado con 🩵 por</span>
+      <a href="https://portfolio-jaja-dev.onrender.com/portfolio" target="_blank" rel="noopener noreferrer" class="jaja-link">JAJA.DEV</a>
+      <a href="https://www.linkedin.com/in/julianjuarezalvarado/" target="_blank" rel="noopener noreferrer" class="linkedin-link" aria-label="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    padding: var(--space-4) var(--space-4) calc(var(--space-4) + 60px);
+    border-top: 1px solid var(--border-color);
+    background: color-mix(in oklch, var(--bg-surface) 40%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  
+  .dev-credits {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--bg-elevated);
+    padding: 6px 16px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px color-mix(in oklch, var(--text-main) 2%, transparent);
+  }
+  
+  .jaja-link {
+    font-weight: 800;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color var(--transition-snappy), transform var(--transition-snappy);
+    display: inline-block;
+  }
+  
+  .jaja-link:hover {
+    color: var(--primary-hover);
+    transform: scale(1.05);
+  }
+  
+  .linkedin-link {
+    color: var(--text-muted);
+    transition: color var(--transition-snappy), transform var(--transition-snappy);
+    display: grid;
+    place-items: center;
+  }
+  
+  .linkedin-link:hover {
+    color: #0a66c2;
+    transform: scale(1.1) translateY(-1px);
+  }
+  
+  @media (max-width: 768px) {
+    .footer-content {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>

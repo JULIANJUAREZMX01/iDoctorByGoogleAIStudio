@@ -1,0 +1,84 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import Navigation from '../components/Navigation.astro';
+import ChatWidget from '../components/ChatWidget.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+	title: string;
+	description?: string;
+	image?: string;
+	type?: 'website' | 'article';
+	canonical?: string;
+}
+
+const { 
+	title,
+	description = "AstroEdge - The ultimate next-gen web experience built with Astro Islands and CSS4.",
+	image = "/og-image.webp",
+	type = "website",
+	canonical = new URL(Astro.url.pathname, Astro.site || Astro.url.origin).href
+} = Astro.props;
+
+// SEO ULTIMATE PROTOCOL: JSON-LD Structured Data
+const schema = {
+	"@context": "https://schema.org",
+	"@type": type === 'article' ? 'Article' : 'WebSite',
+	"name": "iDoctor Cancún",
+	"url": canonical,
+	"description": description,
+	"image": new URL(image, Astro.url).href,
+	"publisher": {
+		"@type": "Organization",
+		"name": "iDoctor Cancún",
+		"logo": {
+			"@type": "ImageObject",
+			"url": new URL("/favicon.svg", Astro.url).href
+		}
+	}
+};
+---
+
+<!doctype html>
+<html lang="es" dir="ltr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#0f0f11" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#fcfcfd" media="(prefers-color-scheme: light)" />
+		<link rel="canonical" href={canonical} />
+
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content={type} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={new URL(image, Astro.url)} />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={canonical} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content={new URL(image, Astro.url)} />
+
+		<!-- JSON-LD -->
+		<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<ClientRouter />
+	</head>
+	<body style="display: flex; flex-direction: column; min-height: 100vh;">
+		<Navigation />
+		<div class="page-wrapper" style="flex: 1;">
+			<slot />
+		</div>
+		<Footer />
+		<ChatWidget />
+	</body>
+</html>
+

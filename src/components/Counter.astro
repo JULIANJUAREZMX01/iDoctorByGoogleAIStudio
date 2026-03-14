@@ -1,0 +1,72 @@
+---
+// Counter.astro
+---
+<custom-counter>
+  <div class="counter-wrapper">
+    <button id="decrement">-</button>
+    <span id="count">0</span>
+    <button id="increment">+</button>
+  </div>
+</custom-counter>
+
+<script>
+  class CustomCounter extends HTMLElement {
+    constructor() {
+      super();
+      let count = 0;
+
+      const decrementBtn = this.querySelector('#decrement');
+      const incrementBtn = this.querySelector('#increment');
+      const countDisplay = this.querySelector('#count');
+
+      if (decrementBtn && incrementBtn && countDisplay) {
+        decrementBtn.addEventListener('click', () => {
+          count--;
+          countDisplay.textContent = count.toString();
+        });
+
+        incrementBtn.addEventListener('click', () => {
+          count++;
+          countDisplay.textContent = count.toString();
+        });
+      }
+    }
+  }
+
+  customElements.define('custom-counter', CustomCounter);
+</script>
+
+<style>
+  .counter-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  button {
+    background-color: var(--secondary-color);
+    color: var(--bg-color);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s;
+  }
+
+  button:active {
+    transform: scale(0.9);
+  }
+
+  span {
+    font-size: 2rem;
+    font-weight: bold;
+    min-width: 3ch;
+    text-align: center;
+  }
+</style>

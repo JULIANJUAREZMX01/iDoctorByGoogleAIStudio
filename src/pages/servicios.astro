@@ -1,0 +1,355 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const screenPrices = [
+  { model: "iPhone 6/7/8", generic: "$600 - $900", original: "$1,000 - $1,500" },
+  { model: "iPhone X/XS", generic: "$1,200 - $1,800", original: "$2,000 - $2,800" },
+  { model: "iPhone XR", generic: "$1,000 - $1,500", original: "$1,800 - $2,200" },
+  { model: "iPhone 11", generic: "$1,200 - $1,800", original: "$2,000 - $3,000" },
+  { model: "iPhone 12", generic: "$1,500 - $2,200", original: "$2,500 - $3,500" },
+  { model: "iPhone 13", generic: "$1,800 - $2,500", original: "$3,000 - $4,000" },
+  { model: "iPhone 14", generic: "$2,500 - $3,500", original: "$4,000 - $5,500" },
+  { model: "iPhone 15", generic: "$3,000 - $4,000", original: "$5,000 - $7,000" },
+  { model: "Samsung A14/A15", generic: "$600 - $1,000", original: "$1,200 - $1,800" },
+  { model: "Samsung A54/A55", generic: "$1,200 - $2,000", original: "$2,500 - $3,500" },
+  { model: "Samsung S23/S24", generic: "$2,500 - $4,000", original: "$5,000 - $7,800" },
+  { model: "Huawei (Gama Media)", generic: "$800 - $1,700", original: "$1,500 - $3,000" },
+  { model: "Huawei (Gama Alta)", generic: "$2,000 - $3,500", original: "$3,500 - $4,800" },
+  { model: "Motorola (Gama Media)", generic: "$600 - $1,300", original: "$1,000 - $2,500" },
+  { model: "Xiaomi/Redmi (Media)", generic: "$500 - $1,200", original: "$1,000 - $2,000" }
+];
+
+const otherServices = [
+  { service: "Cambio de batería iPhone", price: "$400 - $900" },
+  { service: "Cambio de batería Samsung", price: "$350 - $800" },
+  { service: "Puerto de carga (general)", price: "$300 - $800" },
+  { service: "Desbloqueo de compañía", price: "$200 - $600" },
+  { service: "Desbloqueo FRP (Google)", price: "$300 - $800" },
+  { service: "Reparación daño por agua", price: "$500 - $2,000 (sin garantía)" },
+  { service: "Cambio cámara trasera iPhone", price: "$500 - $1,500" },
+  { service: "Cambio bocina/micrófono", price: "$300 - $700" },
+  { service: "Pantalla iPad (7th-9th gen)", price: "$1,500 - $3,000" },
+  { service: "Formateo laptop", price: "$300 - $600" },
+  { service: "Mantenimiento preventivo laptop", price: "$300 - $500" }
+];
+
+const faqs = [
+  {
+    q: "¿Tienen servicio de diagnóstico gratuito?",
+    a: "¡Claro! Nuestro diagnóstico es totalmente <strong>GRATIS</strong> y sin compromiso. Tráelo y te decimos exactamente qué tiene y cuánto te sale. Así decides tranquilo. 😉"
+  },
+  {
+    q: "¿Cuál es la diferencia entre pantalla original y genérica?",
+    a: "La diferencia principal radica en los colores y la durabilidad:<br/><br/>🔹 <strong>Genérica de calidad:</strong> Funciona bien y es más económica, pero los colores pueden variar ligeramente.<br/>🔹 <strong>Original/OLED:</strong> Ofrece la misma calidad de fábrica, colores exactos y mejor respuesta táctil, aunque es de mayor precio.<br/><br/>Te mostramos ambas opciones para que tú decidas."
+  },
+  {
+    q: "Se me cayó al agua, ¿qué hago?",
+    a: "🚨 <strong>¡Ojo! Si tu cel se mojó:</strong><br/>1️⃣ NO lo enciendas<br/>2️⃣ NO lo conectes a cargar<br/>3️⃣ NO lo metas en arroz (es un mito)<br/>4️⃣ Tráelo lo antes posible.<br/><br/>Entre más rápido nos lo traigas, más probabilidades de salvarlo."
+  },
+  {
+    q: "¿Dan garantía por las reparaciones?",
+    a: "Todas nuestras reparaciones incluyen <strong>garantía POR ESCRITO</strong>. La duración depende del servicio (por ejemplo, cambios de pantalla suelen tener mayor garantía que reparaciones por daño de agua)."
+  },
+  {
+    q: "¿Me conviene reparar o mejor compro otro?",
+    a: "Depende del modelo y del daño. Generalmente, si el costo de la reparación es menor al 40-50% del valor de un equipo nuevo, vale la pena reparar. Tráelo para el diagnóstico gratuito y te damos nuestra recomendación honesta."
+  },
+  {
+    q: "¿Quién desarrolló esta plataforma y el asistente de Inteligencia Artificial?",
+    a: "Este sitio web de alto rendimiento (Astro + CSS4) y el <strong>DoctorCancúnAgentNanoBot</strong> fueron diseñados y desarrollados por <a href='https://portfolio-jaja-dev.onrender.com/portfolio' target='_blank' class='faq-link'>JAJA.DEV</a>.<br/><br/>Puedes conectar con el creador, <strong>Julián Juárez Alvarado</strong>, a través de su perfil de <a href='https://www.linkedin.com/in/julianjuarezalvarado/' target='_blank' class='faq-link'>LinkedIn</a>."
+  }
+];
+---
+
+<Layout 
+  title="Servicios y Precios | iDoctor Cancún"
+  description="Conoce nuestros precios de reparación de pantallas, baterías y más para iPhone, Samsung, Motorola y Huawei en Cancún."
+>
+  <main class="services-page">
+    <header class="page-header fade-in-up">
+      <h1>Servicios y <span class="text-gradient">Precios</span></h1>
+      <p>Transparencia total. Conoce nuestros rangos de precios estimados. Recuerda que el diagnóstico en sucursal es <strong>100% GRATIS</strong>.</p>
+    </header>
+
+    <section class="pricing-section stagger-1 fade-in-up">
+      <div class="section-title">
+        <h2>Cambio de Pantallas</h2>
+        <p>Ofrecemos opciones que se ajustan a tu presupuesto: calidad genérica premium o refacciones originales.</p>
+      </div>
+
+      <div class="table-container glass-panel">
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th>Modelo de Dispositivo</th>
+              <th>Calidad Genérica</th>
+              <th>Calidad Original / OLED</th>
+            </tr>
+          </thead>
+          <tbody>
+            {screenPrices.map((item) => (
+              <tr>
+                <td class="model-name">{item.model}</td>
+                <td class="price generic">{item.generic}</td>
+                <td class="price original">{item.original}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="price-note">* Los precios son estimados (MXN) y pueden variar ligeramente según disponibilidad y costos de envío al sureste.</p>
+    </section>
+
+    <section class="pricing-section stagger-2 fade-in-up">
+      <div class="section-title">
+        <h2>Baterías y Otros Servicios</h2>
+        <p>Solucionamos problemas de carga, software, cámaras y mantenimiento general.</p>
+      </div>
+
+      <div class="services-grid">
+        {otherServices.map((item) => (
+          <div class="service-card glass-panel">
+            <h3>{item.service}</h3>
+            <div class="service-price">{item.price}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="faq-section stagger-3 fade-in-up">
+      <div class="section-title">
+        <h2>Preguntas Frecuentes</h2>
+        <p>Resolvemos tus dudas más comunes antes de visitarnos.</p>
+      </div>
+
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details class="faq-item glass-panel">
+            <summary class="faq-question">
+              {faq.q}
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-answer" set:html={faq.a}></div>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .services-page {
+    padding: var(--space-4) 0;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: var(--space-6);
+  }
+
+  .page-header h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-2);
+  }
+
+  .page-header p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .pricing-section {
+    margin-bottom: var(--space-6);
+  }
+
+  .section-title {
+    margin-bottom: var(--space-4);
+  }
+
+  .section-title h2 {
+    font-size: 2rem;
+    margin-bottom: var(--space-1);
+  }
+
+  .section-title p {
+    color: var(--text-muted);
+  }
+
+  /* Table Styles */
+  .table-container {
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-2);
+  }
+
+  .pricing-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .pricing-table th,
+  .pricing-table td {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .pricing-table th {
+    background: color-mix(in oklch, var(--bg-elevated) 50%, transparent);
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+  }
+
+  .pricing-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .pricing-table tr {
+    transition: background var(--transition-snappy);
+  }
+
+  .pricing-table tr:hover td {
+    background: color-mix(in oklch, var(--primary) 5%, transparent);
+  }
+
+  .model-name {
+    font-weight: 500;
+  }
+
+  .price {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .price.original {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .price-note {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* Services Grid */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-3);
+  }
+
+  .service-card {
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    transition: transform var(--transition-snappy), box-shadow var(--transition-snappy);
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px color-mix(in oklch, var(--primary) 10%, transparent);
+    border-color: color-mix(in oklch, var(--primary) 30%, transparent);
+  }
+
+  .service-card h3 {
+    font-size: 1.1rem;
+    margin: 0;
+    color: var(--text-main);
+  }
+
+  .service-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-top: auto;
+  }
+
+  /* FAQ Accordion */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .faq-item {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .faq-question {
+    padding: var(--space-3);
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none; /* Remove default marker */
+    transition: background var(--transition-snappy), color var(--transition-snappy);
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question:hover {
+    color: var(--primary);
+    background: color-mix(in oklch, var(--primary) 5%, transparent);
+  }
+
+  .chevron {
+    transition: transform var(--transition-bounce);
+    color: var(--text-muted);
+  }
+
+  details[open] .chevron {
+    transform: rotate(180deg);
+    color: var(--primary);
+  }
+
+  .faq-answer {
+    padding: 0 var(--space-3) var(--space-3) var(--space-3);
+    color: var(--text-muted);
+    line-height: 1.6;
+    animation: slideDown 0.3s var(--ease-out-expo);
+  }
+
+  :global(.faq-link) {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color var(--transition-snappy);
+    border-bottom: 1px solid transparent;
+  }
+
+  :global(.faq-link:hover) {
+    color: var(--primary-hover);
+    border-bottom-color: var(--primary-hover);
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pricing-table th,
+    .pricing-table td {
+      padding: var(--space-2);
+      font-size: 0.9rem;
+    }
+  }
+</style>

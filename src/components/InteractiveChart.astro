@@ -1,0 +1,201 @@
+---
+---
+<custom-chart class="chart-container fade-in-up">
+  <div class="chart-header">
+    <h3>Revenue Growth</h3>
+    <div class="controls">
+      <button data-period="7">7D</button>
+      <button data-period="30" class="active">30D</button>
+      <button data-period="90">90D</button>
+    </div>
+  </div>
+  <div class="canvas-wrapper">
+    <canvas id="revenueChart"></canvas>
+  </div>
+</custom-chart>
+
+<script>
+  class CustomChart extends HTMLElement {
+    constructor() {
+      super();
+      this.canvas = this.querySelector('canvas');
+      this.ctx = this.canvas.getContext('2d');
+      this.buttons = this.querySelectorAll('button');
+      this.currentPeriod = 30;
+      
+      this.resize = this.resize.bind(this);
+      this.draw = this.draw.bind(this);
+      
+      window.addEventListener('resize', this.resize);
+      
+      this.buttons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          this.buttons.forEach(b => b.classList.remove('active'));
+          e.target.classList.add('active');
+          this.currentPeriod = parseInt(e.target.dataset.period);
+          this.draw();
+        });
+      });
+    }
+
+    connectedCallback() {
+      // Small delay to ensure layout is complete before measuring
+      setTimeout(() => {
+        this.resize();
+      }, 50);
+    }
+
+    disconnectedCallback() {
+      window.removeEventListener('resize', this.resize);
+    }
+
+    resize() {
+      const wrapper = this.querySelector('.canvas-wrapper');
+      const rect = wrapper.getBoundingClientRect();
+      
+      // Handle high DPI displays
+      const dpr = window.devicePixelRatio || 1;
+      this.canvas.width = rect.width * dpr;
+      this.canvas.height = rect.height * dpr;
+      
+      this.ctx.scale(dpr, dpr);
+      this.canvas.style.width = `${rect.width}px`;
+      this.canvas.style.height = `${rect.height}px`;
+      
+      this.draw();
+    }
+
+    generateData(points) {
+      const data = [];
+      let current = 1000;
+      for (let i = 0; i < points; i++) {
+        current += (Math.random() - 0.4) * 200; // Upward trend
+        data.push(Math.max(0, current));
+      }
+      return data;
+    }
+
+    draw() {
+      const width = this.canvas.width / (window.devicePixelRatio || 1);
+      const height = this.canvas.height / (window.devicePixelRatio || 1);
+      
+      this.ctx.clearRect(0, 0, width, height);
+      
+      const data = this.generateData(this.currentPeriod);
+      const max = Math.max(...data) * 1.1;
+      const min = Math.min(...data) * 0.9;
+      
+      const stepX = width / (data.length - 1);
+      
+      // Get CSS variables for colors
+      const style = getComputedStyle(document.documentElement);
+      const primary = style.getPropertyValue('--primary').trim() || '#6366f1';
+      const bgSurface = style.getPropertyValue('--bg-surface').trim() || '#ffffff';
+      
+      // Draw grid
+      this.ctx.strokeStyle = 'rgba(150, 150, 150, 0.1)';
+      this.ctx.lineWidth = 1;
+      this.ctx.beginPath();
+      for(let i = 0; i < 5; i++) {
+        const y = height - (i * (height / 4));
+        this.ctx.moveTo(0, y);
+        this.ctx.lineTo(width, y);
+      }
+      this.ctx.stroke();
+
+      // Draw line
+      this.ctx.beginPath();
+      this.ctx.moveTo(0, height - ((data[0] - min) / (max - min)) * height);
+      
+      for (let i = 1; i < data.length; i++) {
+        const x = i * stepX;
+        const y = height - ((data[i] - min) / (max - min)) * height;
+        
+        // Smooth curve
+        const prevX = (i - 1) * stepX;
+        const prevY = height - ((data[i - 1] - min) / (max - min)) * height;
+        const cpX = prevX + (x - prevX) / 2;
+        
+        this.ctx.bezierCurveTo(cpX, prevY, cpX, y, x, y);
+      }
+      
+      this.ctx.strokeStyle = primary;
+      this.ctx.lineWidth = 3;
+      this.ctx.lineCap = 'round';
+      this.ctx.lineJoin = 'round';
+      this.ctx.stroke();
+      
+      // Fill gradient
+      const gradient = this.ctx.createLinearGradient(0, 0, 0, height);
+      gradient.addColorStop(0, primary.replace(')', ' / 0.3)')); // Assuming OKLCH format
+      gradient.addColorStop(1, primary.replace(')', ' / 0)'));
+      
+      this.ctx.lineTo(width, height);
+      this.ctx.lineTo(0, height);
+      this.ctx.fillStyle = gradient;
+      this.ctx.fill();
+    }
+  }
+
+  customElements.define('custom-chart', CustomChart);
+</script>
+
+<style>
+  .chart-container {
+    display: block;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    box-shadow: 0 10px 30px -10px color-mix(in oklch, var(--text-main) 10%, transparent);
+  }
+
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-4);
+  }
+
+  .controls {
+    display: flex;
+    gap: var(--space-1);
+    background: var(--bg-elevated);
+    padding: 4px;
+    border-radius: var(--radius-md);
+  }
+
+  button {
+    background: transparent;
+    border: none;
+    padding: 4px 12px;
+    border-radius: calc(var(--radius-md) - 4px);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-snappy);
+    
+    &.active {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      box-shadow: 0 2px 4px color-mix(in oklch, var(--text-main) 5%, transparent);
+    }
+    
+    &:hover:not(.active) {
+      color: var(--text-main);
+    }
+  }
+
+  .canvas-wrapper {
+    width: 100%;
+    height: 300px;
+    position: relative;
+  }
+  
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

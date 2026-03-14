@@ -1,0 +1,148 @@
+---
+---
+<nav class="glass-panel main-nav">
+  <div class="nav-content">
+    <a href="/" class="logo">
+      <span class="text-gradient">iDoctor</span>Cancún
+    </a>
+    
+    <div class="nav-links">
+      <a href="/">Inicio</a>
+      <a href="/servicios">Servicios y Precios</a>
+      <a href="/dashboard">Dashboard</a>
+    </div>
+
+    <theme-toggle>
+      <button aria-label="Toggle Dark Mode" class="theme-btn">
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </theme-toggle>
+  </div>
+</nav>
+
+<script>
+  class ThemeToggle extends HTMLElement {
+    connectedCallback() {
+      const btn = this.querySelector('button');
+      
+      // Initialize theme based on localStorage or OS preference
+      const getTheme = () => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+          return localStorage.getItem('theme');
+        }
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'light';
+      };
+
+      const setTheme = (theme) => {
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        window.localStorage.setItem('theme', theme);
+      };
+
+      setTheme(getTheme());
+
+      btn?.addEventListener('click', () => {
+        const isDark = document.documentElement.hasAttribute('data-theme');
+        setTheme(isDark ? 'light' : 'dark');
+      });
+
+      // Handle view transitions (re-run logic after navigation)
+      document.addEventListener('astro:after-swap', () => {
+        setTheme(getTheme());
+      });
+    }
+  }
+
+  customElements.define('theme-toggle', ThemeToggle);
+</script>
+
+<style>
+  .main-nav {
+    position: sticky;
+    top: var(--space-2);
+    z-index: 100;
+    margin: 0 var(--space-4);
+    border-radius: var(--radius-full);
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: var(--space-4);
+    
+    & a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color var(--transition-snappy);
+      position: relative;
+      padding: 4px 0;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background: var(--primary);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform var(--transition-snappy);
+        border-radius: var(--radius-full);
+      }
+      
+      &:hover {
+        color: var(--primary);
+        
+        &::after {
+          transform: scaleX(1);
+          transform-origin: left;
+        }
+      }
+    }
+  }
+
+  .theme-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: all var(--transition-snappy);
+    
+    &:hover {
+      background: var(--bg-elevated);
+      transform: scale(1.05);
+    }
+  }
+
+  :global([data-theme="dark"]) .sun { display: none; }
+  :global(:not([data-theme="dark"])) .moon { display: none; }
+</style>

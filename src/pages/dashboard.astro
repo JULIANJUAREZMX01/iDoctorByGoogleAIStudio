@@ -1,0 +1,216 @@
+---
+import Layout from '../layouts/Layout.astro';
+import InteractiveChart from '../components/InteractiveChart.astro';
+
+const stats = [
+  { label: "Total Revenue", value: "$45,231.89", trend: "+20.1%" },
+  { label: "Active Users", value: "2,350", trend: "+15.2%" },
+  { label: "New Subscriptions", value: "1,203", trend: "+8.4%" },
+  { label: "Bounce Rate", value: "24.5%", trend: "-2.1%" }
+];
+---
+
+<Layout 
+  title="Dashboard Overview | AstroEdge"
+  description="Real-time analytics and performance metrics for your AstroEdge application."
+>
+  <div class="dashboard fade-in-up">
+    <header class="dashboard-header">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Welcome back. Here's what's happening today.</p>
+      </div>
+      <button class="btn-primary">Generate Report</button>
+    </header>
+
+    <div class="stats-grid">
+      {stats.map((stat, index) => (
+        <div class={`stat-card stagger-${index + 1} fade-in-up`}>
+          <p class="stat-label">{stat.label}</p>
+          <div class="stat-value-row">
+            <h3 class="stat-value">{stat.value}</h3>
+            <span class={`stat-trend ${stat.trend.startsWith('+') ? 'positive' : 'negative'}`}>
+              {stat.trend}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="chart-section stagger-2 fade-in-up">
+      <InteractiveChart />
+    </div>
+    
+    <div class="recent-activity stagger-3 fade-in-up">
+      <h3>Recent Activity</h3>
+      <div class="activity-list">
+        {[1, 2, 3, 4].map((_, i) => (
+          <div class="activity-item">
+            <div class="activity-avatar"></div>
+            <div class="activity-details">
+              <p class="activity-title">User {i + 1} completed a purchase</p>
+              <p class="activity-time">{i * 2 + 1} hours ago</p>
+            </div>
+            <div class="activity-amount">
+              +${(Math.random() * 100).toFixed(2)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    
+    & h1 {
+      margin-bottom: var(--space-1);
+    }
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: var(--bg-base);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-snappy);
+    
+    &:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .stat-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    transition: transform var(--transition-snappy), box-shadow var(--transition-snappy);
+    
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px -10px color-mix(in oklch, var(--text-main) 10%, transparent);
+    }
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  .stat-value-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+    margin: 0;
+  }
+
+  .stat-trend {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    
+    &.positive {
+      background: color-mix(in oklch, var(--primary) 15%, transparent);
+      color: var(--primary);
+    }
+    
+    &.negative {
+      background: color-mix(in oklch, var(--secondary) 15%, transparent);
+      color: var(--secondary);
+    }
+  }
+
+  .recent-activity {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    
+    & h3 {
+      margin-bottom: var(--space-4);
+    }
+  }
+
+  .activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .activity-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border-color);
+    
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+
+  .activity-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    opacity: 0.8;
+  }
+
+  .activity-details {
+    flex-grow: 1;
+  }
+
+  .activity-title {
+    font-weight: 500;
+    color: var(--text-main);
+    margin: 0;
+  }
+
+  .activity-time {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .activity-amount {
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4);
+    }
+  }
+</style>

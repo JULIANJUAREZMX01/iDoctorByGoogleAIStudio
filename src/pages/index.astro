@@ -1,0 +1,328 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AnimatedCard from '../components/AnimatedCard.astro';
+import Counter from '../components/Counter.astro';
+
+const features = [
+  {
+    title: "Zero JS by Default",
+    description: "Astro renders HTML on the server and strips away any remaining, unused JavaScript.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`
+  },
+  {
+    title: "Native CSS4 Power",
+    description: "Harnessing the power of OKLCH, color-mix(), @property, and native nesting without preprocessors.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`
+  },
+  {
+    title: "View Transitions",
+    description: "Seamless SPA-like navigation between pages using the native View Transitions API.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="m15 5 7 7-7 7"/></svg>`
+  }
+];
+---
+
+<Layout 
+  title="AstroEdge | Next-Gen Web Architecture"
+  description="Experience the raw performance of Astro Islands combined with cutting-edge CSS4 features. No React. No Tailwind. Just pure web standards pushed to their limits."
+>
+  <main>
+    <section class="hero fade-in-up">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Build the <span class="text-gradient">Future</span><br/>
+          Without the Bloat.
+        </h1>
+        <p class="hero-subtitle">
+          Experience the raw performance of Astro Islands combined with cutting-edge CSS4 features. No React. No Tailwind. Just pure web standards pushed to their limits.
+        </p>
+        <div class="hero-actions">
+          <a href="/dashboard" class="btn btn-primary">View Dashboard</a>
+          <a href="https://astro.build" target="_blank" class="btn btn-secondary">Read Docs</a>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glass-panel demo-island">
+          <h3>Interactive Island</h3>
+          <p>This counter is a vanilla Web Component hydrated independently.</p>
+          <Counter />
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="section-header fade-in-up">
+        <h2>¿Por qué elegir iDoctor Cancún?</h2>
+        <p>Más de 10 años de experiencia reparando dispositivos con honestidad y transparencia.</p>
+      </div>
+      
+      <div class="feature-grid">
+        {features.map((feature, index) => (
+          <div class={`stagger-${index + 1}`}>
+            <AnimatedCard {...feature} />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="faq-preview fade-in-up">
+      <div class="section-header">
+        <h2>Preguntas Frecuentes</h2>
+        <p>Resolvemos tus dudas al instante.</p>
+      </div>
+      <div class="faq-container glass-panel">
+        <details class="faq-item">
+          <summary>¿Tienen servicio de diagnóstico gratuito?</summary>
+          <div class="faq-answer">¡Claro! Nuestro diagnóstico es totalmente <strong>GRATIS</strong> y sin compromiso. Tráelo y te decimos exactamente qué tiene y cuánto te sale.</div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Quién desarrolló esta plataforma y el asistente de IA?</summary>
+          <div class="faq-answer">
+            Este sitio web y el <strong>DoctorCancúnAgentNanoBot</strong> fueron desarrollados por <a href="https://portfolio-jaja-dev.onrender.com/portfolio" target="_blank" class="faq-link">JAJA.DEV</a>. Conecta con el creador, <strong>Julián Juárez Alvarado</strong>, en <a href="https://www.linkedin.com/in/julianjuarezalvarado/" target="_blank" class="faq-link">LinkedIn</a>.
+          </div>
+        </details>
+        <div class="faq-action">
+          <a href="/servicios" class="btn btn-secondary">Ver todos los precios y FAQs</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .faq-preview {
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-8);
+  }
+  
+  .faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .faq-item:last-of-type {
+    border-bottom: none;
+  }
+
+  .faq-item summary {
+    padding: var(--space-3);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--transition-snappy), background var(--transition-snappy);
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary:hover {
+    color: var(--primary);
+    background: color-mix(in oklch, var(--primary) 5%, transparent);
+  }
+
+  .faq-answer {
+    padding: 0 var(--space-3) var(--space-3) var(--space-3);
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .faq-action {
+    padding: var(--space-3);
+    text-align: center;
+    background: color-mix(in oklch, var(--bg-elevated) 50%, transparent);
+    border-top: 1px solid var(--border-color);
+  }
+
+  :global(.faq-link) {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px solid transparent;
+    transition: all var(--transition-snappy);
+  }
+
+  :global(.faq-link:hover) {
+    color: var(--primary-hover);
+    border-bottom-color: var(--primary-hover);
+  }
+</style>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+    align-items: center;
+    min-height: 70vh;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+    max-width: 50ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 1.5rem;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-snappy);
+    font-size: 1rem;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: var(--bg-base);
+    box-shadow: 0 4px 14px 0 color-mix(in oklch, var(--primary) 40%, transparent);
+    
+    &:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px 0 color-mix(in oklch, var(--primary) 60%, transparent);
+    }
+  }
+
+  .btn-secondary {
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    
+    &:hover {
+      background: var(--bg-elevated);
+      transform: translateY(-2px);
+    }
+  }
+
+  /* Hero Visuals */
+  .hero-visual {
+    position: relative;
+    height: 100%;
+    display: grid;
+    place-items: center;
+  }
+
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+    z-index: -1;
+    animation: float 10s ease-in-out infinite alternate;
+  }
+
+  .orb-1 {
+    width: 300px;
+    height: 300px;
+    background: var(--primary);
+    top: 10%;
+    left: 10%;
+  }
+
+  .orb-2 {
+    width: 250px;
+    height: 250px;
+    background: var(--secondary);
+    bottom: 10%;
+    right: 10%;
+    animation-delay: -5s;
+  }
+
+  @keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, -50px) scale(1.1); }
+  }
+
+  .demo-island {
+    padding: var(--space-6);
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 25px 50px -12px color-mix(in oklch, var(--text-main) 25%, transparent);
+    
+    & h3 {
+      margin-bottom: var(--space-2);
+    }
+    
+    & p {
+      font-size: 0.9rem;
+      margin-bottom: var(--space-4);
+    }
+  }
+
+  /* Features Section */
+  .features {
+    margin-top: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    
+    & h2 {
+      margin-bottom: var(--space-2);
+    }
+    
+    & p {
+      margin: 0 auto;
+    }
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    
+    .hero-subtitle {
+      margin: 0 auto;
+    }
+    
+    .hero-actions {
+      justify-content: center;
+    }
+    
+    .hero-visual {
+      min-height: 400px;
+    }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  icon?: string;
+}
+
+const { title, description, icon } = Astro.props;
+---
+
+<div class="animated-border-card fade-in-up">
+  <div class="card-inner">
+    {icon && <div class="icon-wrapper" set:html={icon} />}
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <button class="action-btn">
+      <span>Explore</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+  </div>
+</div>
+
+<style>
+  .card-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    height: 100%;
+  }
+
+  .icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: color-mix(in oklch, var(--primary) 15%, transparent);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    margin-bottom: var(--space-2);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+
+  p {
+    font-size: 0.95rem;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .action-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    background: transparent;
+    color: var(--primary);
+    border: none;
+    padding: 0;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: var(--space-2);
+    transition: gap var(--transition-snappy);
+    
+    & svg {
+      transition: transform var(--transition-snappy);
+    }
+    
+    &:hover {
+      gap: calc(var(--space-1) + 4px);
+      
+      & svg {
+        transform: translateX(2px);
+      }
+    }
+  }
+</style>
